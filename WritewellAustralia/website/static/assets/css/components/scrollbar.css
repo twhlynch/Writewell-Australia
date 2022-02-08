@@ -1,0 +1,14 @@
+
+::-webkit-scrollbar{
+    width: 0.5rem;
+    border-radius: 0.125rem;
+}
+::-webkit-scrollbar-track{
+    border-radius: 0.125rem;
+    background-color: lightgray;
+}
+
+::-webkit-scrollbar-thumb{
+  border-radius: 0.125rem;
+  background-color: gray;
+}

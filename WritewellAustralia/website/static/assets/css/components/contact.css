@@ -1,0 +1,108 @@
+.contact-form{
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding-top: 40px;
+    padding-bottom: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border: 1px solid #fff;
+    box-shadow: 0 0 9px 3px rgb(0, 0, 0, 0.2);
+}
+.form-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 20px;
+    position: relative;
+}
+.form-input{
+    width: 300px;
+    height: 30px;
+    border: 1px solid #fff !important;
+    outline: none;
+}
+.form-item::after{
+    position: absolute;
+    content: '';
+    height: 3px;
+    bottom: -5px; 
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    width: 75%;
+    background: #969696;
+    border-radius: 100%;
+    transition: .3s;
+}
+.form-item:hover:after{
+    width: 85%;
+    background: #c03e3e;
+}
+.form-textarea{
+    resize: none;
+    height: 50px;
+    /*overflow-y: scroll;*/
+}
+.form-submit{
+    width: 30%;
+    height: 40px;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: .3s;
+    cursor: pointer;
+}
+#submit{
+    height: 100%;
+    cursor: pointer;
+}
+.form-textarea::-webkit-scrollbar{
+    width: 0.25rem;
+    border-radius: 0.125rem;
+}
+.form-textarea::-webkit-scrollbar-track{
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+    border-radius: 0.125rem;
+    background-color: lightgray;
+}
+
+.form-textarea::-webkit-scrollbar-thumb{
+  outline: 1px solid slategrey;
+  border-radius: 0.125rem;
+  background-color: gray;
+}
+#contactArea2{
+    display: none;
+}
+.contact{
+    height: calc(100vh - 62px - 50px - 29px);
+    width: 100vw;
+}
+.contact-container{
+    margin-left: auto;
+    margin-right: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.contact-message{
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    text-align: center;
+    margin-bottom: 40px;
+    padding-left: 20px;
+    padding-right: 20px;
+    line-height: 1.6;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" alt="photo courtesy of Wall Boat, from Flickr Creative Commons: https://www.flickr.com/photos/wallboat/37410363846/">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="shortcut icon" href="{{ url_for('static', filename='assets/img/favicon.png') }}" type="image/x-icon"> 
+        <link rel="stylesheet" href="{{ url_for('static', filename='/assets/styles.css') }}" type="text/css">
+        <title>{% block title %}Writewell Australia | clarity, correctness, meaning, and impact.{% endblock %}</title>
+        <style>{% block style %}{% endblock %}</style>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    </head>
+    <div id="loader"></div>
+    <div id="cover"></div>
+    <body>
+        <div class="logo">
+            <a class="nav-logo nav-link" href="/">Writewell Australia</a>
+        </div>
+        {% block header %}
+        <header id="header">
+            <nav class="header-nav" id="header-nav">
+                <div class="navlink"><a class="nav-link" href="/about-us">About Us</a></div>
+                <div class="navlink"><a class="nav-link" href="/services">Services</a></div>
+                <div class="navlink"><a class="nav-link" href="/client-testimonials">Client Testimonials</a></div>
+                <div class="navlink"><a class="nav-link" href="/contact-us">Contact Us</a></div>
+            </nav>    
+        </header>
+        {% endblock %}
+        <div class="alert-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            {% if category == 'error' %}
+            <div class="alert-danger alert" onClick="dismissAlert(this)">
+                {{ message }}
+                <button type="button" class="close-alert">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {% else %}
+            <div class="alert-success alert" onClick="dismissAlert(this)">
+                {{ message }}
+                <button type="button" class="close-alert">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {% endif %}
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+        </div>
+        <div id="gap"></div>
+        {% block content %}
+        {% endblock %}
+        <script
+            type="text/javascript"
+            src="{{ url_for('static', filename='/assets/js/main.js') }}"
+        ></script>
+    </body>
+</html>
