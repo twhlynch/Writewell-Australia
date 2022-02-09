@@ -50,7 +50,10 @@ def contactUs():
             new_message = Message(name=name, email=email, message=message)
             db.session.add(new_message)
             db.session.commit()
-            send_email(name, message, email)
+            try:
+                send_email(name, message, email)
+            except:
+                pass
             flash('Thanks for your message!', category='success')
             return render_template('index.html')
 
