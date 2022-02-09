@@ -2,7 +2,20 @@ from flask import Blueprint, render_template, request, flash
 from .models import Message
 from . import db
 import datetime
+import smtplib, ssl
 
+
+port = 465
+smtp_server = "smtp.gmail.com"
+smtp_sender_email = "writewellaustralia@gmail.com"
+smtp_receiver_email = ["writewellaustralia@gmail.com"]
+smtp_password = "password"
+
+def send_email(form_name, form_message, form_email):
+    context = ssl.create_default_context()
+    with smtplib.SMTP_SSL(smtp_server, port, context=context) as server:
+        server.login(smtp_sender_email, smtp_password)
+        server.sendmail(smtp_sender_email, smtp_receiver_email, "Subject: From: "+form_name+" at "+form_email+"\n"+form_message)
 
 views = Blueprint('views', __name__)
 
@@ -37,6 +50,7 @@ def contactUs():
             new_message = Message(name=name, email=email, message=message)
             db.session.add(new_message)
             db.session.commit()
+            send_email(name, message, email)
             flash('Thanks for your message!', category='success')
             return render_template('index.html')
 
