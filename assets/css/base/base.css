@@ -15,7 +15,8 @@ html {
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url("/assets/img/wallboat.jpg");
+    /* background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url("/assets/img/wallboat.jpg"); */
+    background-image: url("/assets/img/wallboat.jpg");
 }
 #selfPromotion {
     font-family: 'Courier New', Courier, monospace;

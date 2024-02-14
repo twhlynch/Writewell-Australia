@@ -92,3 +92,13 @@ header{
     justify-content: flex-end;
     align-items: center;
 }
+
+header, .logo{
+    background-color: #BDC44060;
+}
+.navlink:hover, .navimage:hover{
+    background-color: #b9bf4060;
+}
+.navlink:active, .navimage:active{
+    background-color: #afb53b60;
+}
