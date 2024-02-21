@@ -1,16 +1,4 @@
-/* sleep */
-function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-}
-/*  sleep(ms).then(() => { function(); });  */
 
-/* dismissAlert() */
-function dismissAlert(alert) {
-    alert.style.opacity = "0";
-    sleep(150).then(() => {
-        alert.style.display = "none";
-    });
-}
 
 /* header fixed */
 window.onscroll = function() {scrollHeader();};
@@ -27,34 +15,36 @@ function scrollHeader() {
     }
 }
 window.onload = function() {
-    sleep(200).then(() => { 
-    document.getElementById("loader").style.display = "none";
-    document.getElementById("cover").style.display = "none";
-    });
+    setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("cover").style.display = "none";
+    }, 200);
 }
 
-function expandAbout(varThis) {
-    if (varThis.getElementsByClassName("about-text")[0].style.display == "block") {
-        varThis.getElementsByClassName("about-text")[0].style.display = "none";
-        varThis.getElementsByClassName("about-text")[0].style.height = "0";
+function expandAbout(element) {
+    if (element.getElementsByClassName("about-text")[0].style.display == "block") {
+        element.getElementsByClassName("about-text")[0].style.display = "none";
+        element.getElementsByClassName("about-text")[0].style.height = "0";
         document.getElementById("aboutUs").style.height = "calc(100vh - 62px - 50px - 29px)";
         document.getElementById("aboutDetails").style.marginBottom = "20px";
         document.getElementById("aboutTitle").style.marginTop = "20px";
-        varThis.getElementsByClassName("p1")[0].setAttribute("d", "M24 24H0V0h24v24z");
-        varThis.getElementsByClassName("p2")[0].setAttribute("d", "M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6-1.41-1.41z");
+        element.getElementsByClassName("p1")[0].setAttribute("d", "M24 24H0V0h24v24z");
+        element.getElementsByClassName("p2")[0].setAttribute("d", "M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6-1.41-1.41z");
     } else {
         document.getElementById("aboutUs").style.height = "calc(100vh - 62px - 50px - 29px + 300px)";
         document.getElementById("aboutDetails").style.marginBottom = "180px";
         document.getElementById("aboutTitle").style.marginTop = "250px";
-        varThis.getElementsByClassName("about-text")[0].style.display = "block";
-        varThis.getElementsByClassName("about-text")[0].style.height = "auto";
-        varThis.getElementsByClassName("p1")[0].setAttribute("d", "M0 0h24v24H0V0z");
-        varThis.getElementsByClassName("p2")[0].setAttribute("d", "M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14l-6-6z");
+        element.getElementsByClassName("about-text")[0].style.display = "block";
+        element.getElementsByClassName("about-text")[0].style.height = "auto";
         for (var i = 0; i < 4; i++) {
-            if (document.getElementsByClassName("about-text")[i] !== varThis.getElementsByClassName("about-text")[0]) { 
+            if (document.getElementsByClassName("about-text")[i] !== element.getElementsByClassName("about-text")[0]) { 
                 document.getElementsByClassName("about-text")[i].style.display = "none";
                 document.getElementsByClassName("about-text")[i].style.height = "0";
             }
+            document.getElementsByClassName("p1")[i].setAttribute("d", "M24 24H0V0h24v24z");
+            document.getElementsByClassName("p2")[i].setAttribute("d", "M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6-1.41-1.41z");        
         }
+        element.getElementsByClassName("p1")[0].setAttribute("d", "M0 0h24v24H0V0z");
+        element.getElementsByClassName("p2")[0].setAttribute("d", "M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14l-6-6z");
     }
 }
