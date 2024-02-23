@@ -94,11 +94,11 @@ header{
 }
 
 header, .logo{
-    background-color: #BDC44060;
+    background-color: #BDC440a0;
 }
 .navlink:hover, .navimage:hover{
-    background-color: #b9bf4060;
+    background-color: #b9bf40a0;
 }
 .navlink:active, .navimage:active{
-    background-color: #afb53b60;
+    background-color: #afb53ba0;
 }

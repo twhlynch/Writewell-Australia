@@ -24,7 +24,7 @@
     font-size: 1.5rem;
     font-weight: bold;
     padding: 20px 10px;
-    background-color: #BDC44060;
+    background-color: #BDC440a0;
     margin: 10px;
     text-decoration: none;
     color: #000;
@@ -34,7 +34,7 @@
     min-width: 140px;
 }
 .index-item:hover{
-    background-color: #BDC44080;
+    background-color: #BDC440c0;
     transform: scale(1.1);
     cursor: pointer;
 }
