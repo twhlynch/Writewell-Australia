@@ -1,82 +1,84 @@
-header{
+header {
     display: flex;
     flex-direction: row;
     height: 50px;
     justify-content: flex-start;
     align-items: center;
     width: 100%;
-    background-color: #BDC440;
+    background-color: var(--color-o);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
     position: static;
     z-index: 99;
 }
-.logo{
+.logo {
     padding: 16px;
     font-size: 20px;
-    background-color: #BDC440;
-    width: calc(100% - 32px);
-    z-index: 99;
-}
-.nav-logo{
-    font-size: 25px !important;
+    background-color: var(--color-o);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
     width: 100%;
     z-index: 99;
 }
-.nav-logo:hover{
+.nav-link.nav-logo {
+    font-size: 25px;
+    width: 100%;
+    z-index: 99;
+}
+.nav-logo:hover {
     cursor: pointer;
 }
-.menu-icon{
+.menu-icon {
     height: 100%;
     padding-left: 10px;
     padding-right: 10px;
 }
-.menu-icon:hover{
+.menu-icon:hover {
     cursor: pointer;
     transition: all 0s;
     background-color: #b9bf40;
 }
-.menu-icon:active{
+.menu-icon:active {
     background-color: #afb53b;
 }
-.navimage, .menu-icon{
+.navimage, .menu-icon {
     padding-left: 10px;
     padding-right: 10px;
     transition: all 0s;
 }
-.navlink{
+.navlink {
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     transition: all 0s;
 }
-.nav-link{
+.nav-link {
     color: #000;
     text-decoration: none;
     font-size: 20px;
     font-weight: bold;
-    font-family: 'lato', sans-serif;
     transition: all 0s;
     text-align: center;
     vertical-align: middle;
     padding: 0.8em;
 }
-.navlink:hover, .navimage:hover{
+.navlink:hover, .navimage:hover {
     transition: all 0s;
     background-color: #b9bf40;
 }
-.navlink:active, .navimage:active{
+.navlink:active, .navimage:active {
     background-color: #b4ba3d;
 }
-.header-nav{
+.header-nav {
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
     height: 100%;
-    width: length(header-nav);
     max-width: 1200px;
 }
-.navimage{
+.navimage {
     height: 100%;
     display: flex;
     flex-direction: row;
@@ -84,7 +86,7 @@ header{
     align-items: center;
     transition: all 0s;
 }
-.menu-button{
+.menu-button {
     height: 100%;
     width: 100%;
     display: flex;
@@ -93,12 +95,19 @@ header{
     align-items: center;
 }
 
-header, .logo{
-    background-color: #BDC440a0;
-}
-.navlink:hover, .navimage:hover{
+.navlink:hover, .navimage:hover {
     background-color: #b9bf40a0;
 }
-.navlink:active, .navimage:active{
+.navlink:active, .navimage:active {
     background-color: #afb53ba0;
+}
+
+@media screen and (max-width: 530px) {
+    .nav-link {
+        font-size: 14px;
+
+    }
+    header {
+        height: auto;
+    }
 }

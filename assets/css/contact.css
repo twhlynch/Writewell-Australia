@@ -1,0 +1,34 @@
+.contact{
+    height: 100%;
+    width: 100%;
+    margin: auto;
+}
+.contact-container{
+    margin-left: auto;
+    margin-right: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.contact-message{
+    text-align: center;
+    margin-inline: auto;
+    padding: 2rem 1rem;
+    margin-block: 1rem;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-o);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    box-shadow: var(--shadow);
+    border-radius: var(--rad);
+}
+.contact a, .contact a:visited {
+    padding-top: 1rem;
+    text-decoration: underline;
+    text-decoration-color: var(--color);
+}
