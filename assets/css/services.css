@@ -1,4 +1,4 @@
-.services{
+.services {
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
@@ -14,7 +14,7 @@
     gap: 1.5rem;
     padding: 2rem;
 }
-.table-item{
+.table-item {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -27,19 +27,19 @@
     border-radius: var(--rad);
     box-shadow: var(--shadow);
 }
-.table-item-content{
+.table-item-content {
     display: flex;
     flex-direction: column;
     align-items: center;
     height: 100%;
 }
-.table-item-title{
+.table-item-title {
     margin-bottom: 10px;
     font-size: 1.1rem;
     font-weight: 600;
     width: 100%;
 }
-.table-item-desc{
+.table-item-desc {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -50,37 +50,36 @@
     word-spacing: 5px;
     margin-bottom: 10px;
 }
-.table-item-time{
+.table-item-time {
     margin-top: auto;
     font-weight: bold;
     text-align: center;
     margin-top: auto;
     padding-block: 10px;
 }
-.table-item-cost{
+.table-item-cost {
     margin-top: 10px;
     font-weight: bold;
     width: 100%;
     text-align: end;
 }
-.services-subtitle{
+.services-subtitle {
     padding-top: 50px;
     padding-bottom: 20px;
     text-align: center;
 }
-.table-desc{
+.table-desc {
     padding-top: 10px;
     padding-bottom: 20px;
     text-align: center;
     font-size: 15px;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin-inline: auto;
     max-width: 600px;
     width: 90%;
     line-height: 1.6;
     font-weight: 600;
 }
-.table-how-info{
+.table-how-info {
     color: rgba(17,23,29,.6);
     text-align: center;
     font-size: 13px;
@@ -88,74 +87,54 @@
     font-weight: 400;
     padding-top: 20px;
 }
-.table-how-info, .table-how-title, .clickme, .table-how-option, #how-table, .table-how-title strong{
+.table-how-info, .table-how-title, .table-how-option, .table-how-title strong {
     transition: all 0s;
 }
-.table-title{
+.table-title {
     text-align: center;
     font-size: 20px;
     font-weight: 400;
 }
-.table-how-title{
+.table-how-title {
     text-align: center;
     font-size: 18px;
     line-height: 1.1;
     font-weight: 400;
 }
-.trgrid{
-    margin-left: auto !important;
-    margin-right: auto !important;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    grid-gap: 10px;
-}
-table{
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-top: 30px !important;
-    padding-left: 30px !important;
-    padding-right: 30px !important;
+table {
+    margin-inline: auto;
+    padding: 30px;
+    padding-bottom: 0;
     max-width: 1470px;
 }
-.clickme{
-    height: 0;
-    text-align: center;
-    font-size: 12px;
-    line-height: 1.6;
-    font-weight: 400;
-    display: none;
-}
-#how-table{
-    display: flex !important;
-}
-.table-how-option{
-    display: flex !important;
+.table-how-option {
+    display: flex;
     flex-direction: column;
     max-width: 20%;
     min-width: 20%;
-    padding-top: 20px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    padding-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
 }
-.table-time-option{
-    padding-top: 20px !important;
-    padding-bottom: 20px !important;
+.table-time-option {
+    padding-top: 20px;
+    padding-bottom: 20px;
     max-width: 270px;
     text-align: center;
     font-size: 18px;
     line-height: 1.1;
     font-weight: 400;
 }
-.table-cost-option{
-    padding-top: 20px !important;
-    padding-bottom: 20px !important;
+.table-cost-option {
+    padding-top: 20px;
+    padding-bottom: 20px;
     max-width: 270px;
     text-align: center;
     font-size: 18px;
     line-height: 1.1;
     font-weight: 400;
 }
-.services-subtitle{
+.services-subtitle {
     font-size: 20px;
     line-height: 1.1;
     font-weight: 400;

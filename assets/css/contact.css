@@ -1,9 +1,9 @@
-.contact{
+.contact {
     height: 100%;
     width: 100%;
     margin: auto;
 }
-.contact-container{
+.contact-container {
     margin-left: auto;
     margin-right: auto;
     height: 100%;
@@ -11,7 +11,7 @@
     flex-direction: column;
     justify-content: center;
 }
-.contact-message{
+.contact-message {
     text-align: center;
     margin-inline: auto;
     padding: 2rem 1rem;

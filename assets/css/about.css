@@ -1,4 +1,4 @@
-.about{
+.about {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -49,10 +49,10 @@
 .expanded .about-text {
     display: flex;
 }
-.expandAbout{
+.expandAbout {
     padding: 0 5px;
 }
-.about-section{
+.about-section {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -61,7 +61,7 @@
     margin-left: auto;
     margin-right: auto;
 }
-.about-section:not(#quote-section){
+.about-section:not(#quote-section) {
     background-color: var(--color-o);
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
@@ -70,7 +70,7 @@
     cursor: pointer;
     transition: all 0.3s ease-in-out;
 }
-.reference{
+.reference {
     display: none;
     flex-direction: column;
     justify-content: space-between;
@@ -82,7 +82,7 @@
     line-height: 1.6;
     font-weight: 400;
 }
-.about-details{
+.about-details {
     display: grid;
     grid-template-columns: 1fr;
     grid-gap: 20px;
@@ -90,14 +90,14 @@
 }
 
 /* quotes */
-#quote-section{
+#quote-section {
     margin-left: auto;
     margin-right: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
-.quotes{
+.quotes {
     margin-top: 1rem;
     width: 100%;
     transition: all 250ms ease-in-out;
@@ -107,7 +107,7 @@
     justify-content: center;
     align-items: center;
 }
-.first-quote, .second-quote, .third-quote, .fourth-quote{
+.first-quote, .second-quote, .third-quote, .fourth-quote {
     text-align: center;
     transition: all 250ms ease-in-out;
     border-radius: var(--rad);
@@ -119,13 +119,13 @@
     padding: 10px;
     width: 100%;
 }
-.quote{
+.quote {
     font-size: 18px;
     font-weight: 400;
     line-height: 25px;
     transition: all 250ms ease-in-out;
 }
-.author{
+.author {
     font-family: "Roboto", sans-serif;
     text-transform: uppercase;
     font-size: 13px;
