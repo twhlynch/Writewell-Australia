@@ -36,7 +36,6 @@
 }
 .about-text:not(.quotes) {
     color: rgb(0, 0, 0);
-    text-align: justify;
     font-size: 16px;
     line-height: 1.6;
     font-weight: 600;
@@ -45,6 +44,14 @@
     display: none;
     overflow: hidden;
     padding-bottom: 1rem;
+}
+@media screen and (max-width: 530px) {
+    .about-text:not(.quotes) {
+        font-size: 0.8rem;
+    }
+    .about-subtitle {
+        font-size: 1.3rem;
+    }
 }
 .expanded .about-text {
     display: flex;
