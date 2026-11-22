@@ -1,0 +1,23 @@
+---
+interface Props {
+	number: string;
+	title: string;
+	price: string;
+	tagline: string;
+}
+const { number, title, price, tagline } = Astro.props;
+---
+
+<details class="expand service">
+	<summary>
+		<span class="service-no">{number}</span>
+		<span class="item-title">{title}</span>
+		<span class="service-price">{price}</span>
+		<span class="service-tagline">{tagline}</span>
+	</summary>
+	<div class="expand-body">
+		<div class="service-body">
+			<slot />
+		</div>
+	</div>
+</details>

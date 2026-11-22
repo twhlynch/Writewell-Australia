@@ -1,0 +1,74 @@
+---
+const documentTypes = ["Journal articles", "Client reports", "Web pages", "Magazine articles", "Non-fiction texts"];
+
+const editTypes = [
+	{
+		title: "Developmental & structural editing",
+		desc: "Planning and developing the overall outline and structure of your document/text, and establishing the style and messages that are most appropriate for your intended audience.",
+		time: "By agreement",
+		cost: "*$120/hr",
+	},
+	{
+		title: "Line editing",
+		desc: "Improving your style, language use, and the clarity of your expression.",
+		time: "20–30 mins per 350 words (1 page)",
+		cost: "*$105/hr",
+	},
+	{
+		title: "Copy editing",
+		desc: "Checking the consistency and correctness of your messages, language use, grammar, punctuation, and spelling. Applying agreed style standards and restructuring where needed.",
+		time: "20 mins per 350 words (1 page)",
+		cost: "*$105/hr",
+	},
+	{
+		title: "Proofreading",
+		desc: "Reading and marking up your final draft to fix any problems in formatting, and to correct for any errors introduced since (or mistakes missed during) copy editing.",
+		time: "3–5 mins per 350 words (1 page)",
+		cost: "*$88/hr",
+	},
+];
+---
+
+<section class="chapter-section" id="academic-editing-services">
+	<header class="chapter">
+		<span class="chapter-no" aria-hidden="true">
+			2
+		</span>
+		<h2>Academic Editing Services</h2>
+	</header>
+
+	<h3 class="section-sub">Where can we help you?</h3>
+	<ul class="checklist">
+		{documentTypes.map((label) => (
+			<li>{label}</li>
+		))}
+	</ul>
+
+	<h3 class="section-sub">How can we help you?</h3>
+	<table class="data tariff">
+		<thead>
+			<tr>
+				<th scope="col">Service</th>
+				<th scope="col">What it involves</th>
+				<th scope="col">Time</th>
+				<th scope="col">Rate</th>
+			</tr>
+		</thead>
+		<tbody>
+			{editTypes.map(({ title, desc, time, cost }) => (
+				<tr>
+					<td>{title}</td>
+					<td data-label="What it involves">{desc}</td>
+					<td data-label="Time">{time}</td>
+					<td data-label="Rate">{cost}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+	<p class="table-note">* Prices may be subject to change.</p>
+	<p class="table-note">
+		Writewell is committed to a feedback-based and client-controlled approach to all our work. Our advice is always
+		provided in the form of recommendations that you can clearly see and straightforwardly accept or reject, and you
+		retain control over any changes to your document.
+	</p>
+</section>

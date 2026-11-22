@@ -1,0 +1,75 @@
+---
+import "../styles/global.css";
+import { site } from "../data/site";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title = `${site.name} | ${site.tagline}`, description = site.tagline } = Astro.props;
+
+const links = [
+	{ href: "#phd-editing-services", no: "1", label: "PhD editing" },
+	{ href: "#academic-editing-services", no: "2", label: "Academic editing" },
+	{ href: "#about", no: "3", label: "About" },
+	{ href: "#testimonials", no: "4", label: "Testimonials" },
+	{ href: "#contact", no: "5", label: "Contact", accent: true },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title}</title>
+		<meta
+			name="keywords"
+			content="writewell australia editing website twhlynch clarity correctness meaning impact"
+		/>
+		<meta name="description" content={description} />
+		<meta name="author" content="twhlynch" />
+		<meta property="og:title" content={site.name} />
+		<meta property="og:description" content={description} />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:locale" content="en_us" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={site.url} />
+		<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Karla:wght@400;600;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<a class="skip" href="#main">
+			Skip to content
+		</a>
+		<header class="running-head">
+			<a class="brand" href="/">
+				{site.name}
+			</a>
+			<nav class="toc" aria-label="Sections">
+				{links.map((link) => (
+					<a class:list={["toc-link", { "toc-link-accent": link.accent }]} href={link.href}>
+						<span class="toc-no">{link.no}</span>
+						<span class="toc-label">{link.label}</span>
+					</a>
+				))}
+			</nav>
+		</header>
+		<main id="main">
+			<slot />
+		</main>
+		<footer class="colophon">
+			<p class="colophon-brand">{site.name}</p>
+			<p class="colophon-line">{site.tagline}</p>
+			<p class="colophon-meta">
+				© {site.name}. Site by <a href="https://twhlynch.me">twhlynch</a>.
+			</p>
+		</footer>
+	</body>
+</html>
