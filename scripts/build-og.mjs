@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const source = fileURLToPath(new URL("./og.html", import.meta.url));
-const out = path.resolve(path.dirname(source), "../public/assets/img/og.png");
+const out = path.resolve(path.dirname(source), "../public/og.png");
 
 const browser = await puppeteer.launch();
 

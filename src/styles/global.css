@@ -19,8 +19,8 @@
 	--gutter: max(1.25rem, calc((100% - var(--measure)) / 2.5));
 
 	/* proof marks as SVG masks (colored via background-color) */
-	--check-mark: url("/assets/img/check.svg");
-	--star-mark: url("/assets/img/stars.svg");
+	--check-mark: url("/check.svg");
+	--star-mark: url("/stars.svg");
 }
 
 /*
