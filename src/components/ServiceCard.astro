@@ -22,7 +22,7 @@ const { service, number } = Astro.props;
 <details class="expand service">
 	<summary>
 		<span class="service-no">{number}</span>
-		<span class="item-title">{service.title}</span>
+		<h3 class="item-title">{service.title}</h3>
 		<span class="service-price">{service.price}</span>
 		<span class="service-tagline">{service.tagline}</span>
 	</summary>
@@ -33,6 +33,7 @@ const { service, number } = Astro.props;
 				<>
 					<h4>What's included</h4>
 					<table class="data included-table">
+						<caption class="sr-only">{service.title}</caption>
 						<thead>
 							<tr>
 								<th scope="col">Component</th>

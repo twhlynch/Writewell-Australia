@@ -124,6 +124,7 @@ export const academic = {
 	whereHeading: "Where can we help you?",
 	documentTypes: ["Journal articles", "Client reports", "Web pages", "Magazine articles", "Non-fiction texts"],
 	howHeading: "How can we help you?",
+	editTypesCaption: "Academic editing services, what each involves, expected time, and hourly rate",
 	editTypes: [
 		{
 			title: "Developmental & structural editing",

@@ -10,6 +10,7 @@
 		"preview": "astro preview",
 		"deploy": "astro build && cf deploy ./dist",
 		"deploy:staging": "astro build && cf deploy ./dist --mode staging",
+		"og": "node scripts/build-og.mjs",
 		"format": "prettier --write .",
 		"format:check": "prettier --check ."
 	},
@@ -19,6 +20,7 @@
 	"devDependencies": {
 		"cf": "1.0.0-rc.2",
 		"prettier": "^3.10.1",
-		"prettier-plugin-astro": "^1.1.2"
+		"prettier-plugin-astro": "^1.1.2",
+		"puppeteer": "^25.18.1"
 	}
 }

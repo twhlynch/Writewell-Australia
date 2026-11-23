@@ -98,6 +98,16 @@ a:visited {
 	top: 0.5rem;
 }
 
+/* visually hidden, still announced to screen readers */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 /*
  * MARK: running head
  */
@@ -134,6 +144,7 @@ a:visited {
 	font-weight: 600;
 	color: var(--ink-soft);
 	white-space: nowrap;
+	padding: 0.35em 0.25em;
 }
 .toc-link:hover {
 	color: var(--ink);
@@ -712,7 +723,7 @@ table.data td:first-child {
 .memo p {
 	margin-block: 0.3rem;
 }
-.memo-email {
+.memo .memo-email {
 	margin-top: 0.45rem;
 	font-style: italic;
 	font-size: 0.9rem;
@@ -766,6 +777,8 @@ table.data td:first-child {
 }
 .colophon-meta a {
 	font-weight: 700;
+	display: inline-block;
+	padding: 0.4em 0.3em;
 	text-decoration: underline;
 	text-decoration-color: var(--pen-bright);
 	text-decoration-thickness: 0.15em;
@@ -779,10 +792,14 @@ table.data td:first-child {
  * MARK: mobile running head
  */
 
-@media (max-width: 800px) {
+@media (max-width: 805px) {
 	.running-head {
 		flex-wrap: wrap;
 		padding-block: 0.55rem;
+	}
+	.front-matter {
+		min-height: auto;
+		padding-block: 2.25rem 1.5rem;
 	}
 	.brand {
 		font-size: 1rem;
@@ -806,7 +823,27 @@ table.data td:first-child {
 }
 
 /*
- * MARK: motion preferences 
+ * MARK: forced colors
+ */
+
+@media (forced-colors: active) {
+	.commitment li::before,
+	.service-body ul li::before,
+	.checklist li::before,
+	.report:not(:last-child)::after,
+	.strike::after {
+		background-color: CanvasText;
+		border-color: CanvasText;
+	}
+	.expand > summary::after,
+	.report blockquote p::after,
+	.report blockquote p::before {
+		color: CanvasText;
+	}
+}
+
+/*
+ * MARK: motion preferences
  */
 
 @media (prefers-reduced-motion: reduce) {

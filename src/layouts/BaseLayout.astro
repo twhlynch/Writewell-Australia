@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import { site } from "../data/site";
+import { home } from "../data/home";
+import { phd } from "../data/services";
 
 interface Props {
 	title?: string;
@@ -13,24 +15,67 @@ const links = [
 	...site.nav.map((item, index) => ({ ...item, no: String(index + 1) })),
 	{ ...site.contactCta, no: String(site.nav.length + 1), accent: true },
 ];
+
+// Structured data for rich results, kept in sync with the data files.
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "ProfessionalService",
+	name: site.name,
+	url: `${site.url}/`,
+	email: site.email,
+	description: site.tagline,
+	image: `${site.url}/assets/img/og.png`,
+	areaServed: { "@type": "Country", name: "Australia" },
+	priceRange: "A$130–A$2,700",
+	founder: { "@type": "Person", name: "Dr David Harris" },
+	makesOffer: phd.services.map((service) => ({
+		"@type": "Offer",
+		itemOffered: {
+			"@type": "Service",
+			name: service.title,
+			description: service.tagline,
+		},
+	})),
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{title}</title>
+
+		<link rel="canonical" href={`${site.url}/`} />
+
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+
 		<meta name="keywords" content={site.keywords} />
 		<meta name="description" content={description} />
 		<meta name="author" content="twhlynch" />
+		<meta name="theme-color" content="#f6f3ea" />
+		<meta name="generator" content={Astro.generator} />
+
 		<meta property="og:title" content={site.name} />
 		<meta property="og:description" content={description} />
 		<meta property="og:site_name" content={site.name} />
-		<meta property="og:locale" content="en_us" />
+		<meta property="og:locale" content="en_AU" />
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content={site.url} />
+		<meta property="og:url" content={`${site.url}/`} />
+		<meta property="og:image" content={`${site.url}/assets/img/og.png`} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={`${site.name} — ${site.tagline}`} />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={site.name} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={`${site.url}/assets/img/og.png`} />
+
 		<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
