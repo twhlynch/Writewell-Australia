@@ -10,11 +10,8 @@ interface Props {
 const { title = `${site.name} | ${site.tagline}`, description = site.tagline } = Astro.props;
 
 const links = [
-	{ href: "#phd-editing-services", no: "1", label: "PhD editing" },
-	{ href: "#academic-editing-services", no: "2", label: "Academic editing" },
-	{ href: "#about", no: "3", label: "About" },
-	{ href: "#testimonials", no: "4", label: "Testimonials" },
-	{ href: "#contact", no: "5", label: "Contact", accent: true },
+	...site.nav.map((item, index) => ({ ...item, no: String(index + 1) })),
+	{ ...site.contactCta, no: String(site.nav.length + 1), accent: true },
 ];
 ---
 
@@ -24,10 +21,7 @@ const links = [
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{title}</title>
-		<meta
-			name="keywords"
-			content="writewell australia editing website twhlynch clarity correctness meaning impact"
-		/>
+		<meta name="keywords" content={site.keywords} />
 		<meta name="description" content={description} />
 		<meta name="author" content="twhlynch" />
 		<meta property="og:title" content={site.name} />

@@ -1,7 +1,5 @@
 ---
-import { editTypes } from "../data/edittypes";
-
-const documentTypes = ["Journal articles", "Client reports", "Web pages", "Magazine articles", "Non-fiction texts"];
+import { academic } from "../data/services";
 ---
 
 <section class="chapter-section" id="academic-editing-services">
@@ -9,17 +7,17 @@ const documentTypes = ["Journal articles", "Client reports", "Web pages", "Magaz
 		<span class="chapter-no" aria-hidden="true">
 			2
 		</span>
-		<h2>Academic Editing Services</h2>
+		<h2>{academic.heading}</h2>
 	</header>
 
-	<h3 class="section-sub">Where can we help you?</h3>
+	<h3 class="section-sub">{academic.whereHeading}</h3>
 	<ul class="checklist">
-		{documentTypes.map((label) => (
+		{academic.documentTypes.map((label) => (
 			<li>{label}</li>
 		))}
 	</ul>
 
-	<h3 class="section-sub">How can we help you?</h3>
+	<h3 class="section-sub">{academic.howHeading}</h3>
 	<table class="data tariff">
 		<thead>
 			<tr>
@@ -30,7 +28,7 @@ const documentTypes = ["Journal articles", "Client reports", "Web pages", "Magaz
 			</tr>
 		</thead>
 		<tbody>
-			{editTypes.map(({ title, desc, time, cost }) => (
+			{academic.editTypes.map(({ title, desc, time, cost }) => (
 				<tr>
 					<td>{title}</td>
 					<td data-label="What it involves">{desc}</td>
@@ -40,10 +38,6 @@ const documentTypes = ["Journal articles", "Client reports", "Web pages", "Magaz
 			))}
 		</tbody>
 	</table>
-	<p class="table-note">* Prices may be subject to change.</p>
-	<p class="table-note">
-		Writewell is committed to a feedback-based and client-controlled approach to all our work. Our advice is always
-		provided in the form of recommendations that you can clearly see and straightforwardly accept or reject, and you
-		retain control over any changes to your document.
-	</p>
+	<p class="table-note">{academic.pricesNote}</p>
+	<p class="table-note">{academic.approach}</p>
 </section>

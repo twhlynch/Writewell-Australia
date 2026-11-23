@@ -7,12 +7,13 @@ import { site } from "../data/site";
 		<span class="chapter-no" aria-hidden="true">
 			5
 		</span>
-		<h2>Contact</h2>
+		<h2>{site.contactHeading}</h2>
 	</header>
 	<div class="memo">
-		<p>For a free, no-obligation discussion about your editing needs, please contact Dr David Harris.</p>
+		<p>{site.contactMessage}</p>
 		<a class="button" href={`mailto:${site.email}`}>
-			Email {site.email}
+			{site.emailCta}
 		</a>
+		<p class="memo-email">{site.email}</p>
 	</div>
 </section>

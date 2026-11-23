@@ -1,9 +1,8 @@
-export interface Testimonial {
-	author: string;
-	quote: string;
-}
+export const heading = "Client feedback";
 
-export const testimonials: Testimonial[] = [
+export const note = "Dave will gladly provide client references on request.";
+
+export const testimonials = [
 	{
 		author: "PhD candidate, 2025",
 		quote: "David was exceptional. He brought a meticulous, thoughtful approach to my work—enhancing clarity, and consistency, offering high-value suggestions, all while staying very true to my original voice. That's a rare skill. He was also unfailingly positive, encouraging, and professional throughout the process. There's a real art to refining language without overwriting or overstepping, and David has absolutely mastered it. I'm extremely grateful for his input and would recommend him without hesitation.",

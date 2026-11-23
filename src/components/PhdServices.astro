@@ -1,12 +1,6 @@
 ---
 import ServiceCard from "./ServiceCard.astro";
-
-const commitment = [
-	"A 7-day turnaround",
-	"A fixed and capped fee",
-	"To provide you with post-edit support",
-	"You stay in control",
-];
+import { phd } from "../data/services";
 ---
 
 <section class="chapter-section" id="phd-editing-services">
@@ -14,201 +8,24 @@ const commitment = [
 		<span class="chapter-no" aria-hidden="true">
 			1
 		</span>
-		<h2>PhD Editing Services</h2>
+		<h2>{phd.heading}</h2>
 	</header>
 
 	<div class="commitment">
-		<h3>My commitment to you</h3>
+		<h3>{phd.commitmentHeading}</h3>
 		<ul>
-			{commitment.map((item) => (
+			{phd.commitment.map((item) => (
 				<li>{item}</li>
 			))}
 		</ul>
-		<p class="commitment-sign">Dr David Harris</p>
+		<p class="commitment-sign">{phd.commitmentSign}</p>
 	</div>
 
-	<h3 class="section-sub">Services available</h3>
-	<p class="table-note">
-		Choose the level of support that suits your thesis, your goals and your budget. Select a service to see the
-		description and inclusions.
-	</p>
+	<h3 class="section-sub">{phd.servicesHeading}</h3>
+	<p class="table-note">{phd.servicesIntro}</p>
 	<div class="services-list">
-		<ServiceCard
-			number="1.1"
-			title="Full Thesis Edit"
-			price="A$1,500–A$2,700"
-			tagline="Be ready to submit — Receive a fully edited, polished thesis ready for your final academic and submission checks."
-		>
-			<p>
-				I'll comprehensively edit your thesis for correctness, clarity and consistency, improving its
-				readability and presentation while preserving your academic voice. The result is a polished document
-				ready for your final review and submission preparations.
-			</p>
-			<ul>
-				<li>Complete thesis copyedit for grammar, spelling and punctuation</li>
-				<li>Improvements to clarity, expression and readability</li>
-				<li>Consistent terminology, style and academic conventions</li>
-				<li>Correction of document-wide formatting and presentation issues</li>
-				<li>Review of referencing conventions and identifiable inconsistencies</li>
-				<li>Microsoft Word Track Changes and editorial comments</li>
-				<li>Follow-up clarification of editorial suggestions</li>
-			</ul>
-			<p class="service-scope">
-				Scope: academic argument, research validity and final supervisor approval remain the candidate's
-				responsibility. Price depends on length and complexity.
-			</p>
-			<div class="service-who">
-				<h4>Who is this service for?</h4>
-				<p>
-					This service is ideal for PhD candidates who have completed their thesis, received approval from
-					their supervisors to proceed with editing, and are approaching final submission. It is particularly
-					suited to candidates who want a comprehensive professional edit to improve the clarity, consistency
-					and correctness of their work. You'll receive a polished thesis that preserves your academic voice
-					and is ready for your final review and submission checks.
-				</p>
-			</div>
-		</ServiceCard>
-
-		<ServiceCard
-			number="1.2"
-			title="Essentials Edit"
-			price="A$800"
-			tagline="Get the essentials right — A targeted review of your thesis to identify technical, formatting, referencing and consistency issues, with a detailed sample edit and practical recommendations for your final revisions."
-		>
-			<h4>What's included</h4>
-			<table class="data included-table">
-				<thead>
-					<tr>
-						<th scope="col">Component</th>
-						<th scope="col">Work included</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td>Document formatting</td>
-						<td data-label="Work included">
-							Check and provide examples of issues with headings, styles, spacing, layout and formatting
-							consistency throughout the thesis.
-						</td>
-					</tr>
-					<tr>
-						<td>References and citations</td>
-						<td data-label="Work included">
-							Check for and provide examples of major inconsistencies in referencing style and citation
-							presentation.
-						</td>
-					</tr>
-					<tr>
-						<td>Tables and figures</td>
-						<td data-label="Work included">
-							Check and provide examples of issues with numbering, captions, labels and consistency of
-							presentation.
-						</td>
-					</tr>
-					<tr>
-						<td>Document mechanics</td>
-						<td data-label="Work included">
-							Check and provide examples of page numbering, heading numbering and other technical document
-							issues.
-						</td>
-					</tr>
-					<tr>
-						<td>Spelling and style</td>
-						<td data-label="Work included">
-							Check and provide examples of inconsistencies in spelling, punctuation, capitalisation,
-							terminology and stylistic conventions.
-						</td>
-					</tr>
-					<tr>
-						<td>Sample edit</td>
-						<td data-label="Work included">
-							Professionally edit approximately 3,000 words selected from different parts of the thesis.
-						</td>
-					</tr>
-					<tr>
-						<td>Personalised report</td>
-						<td data-label="Work included">
-							Provide a short report identifying significant issues and recommending actions for the
-							candidate.
-						</td>
-					</tr>
-				</tbody>
-			</table>
-			<h4>What's not included</h4>
-			<ul>
-				<li>Full reading and sentence-by-sentence editing of the thesis.</li>
-				<li>Assessment of the research argument, structure, logical flow or repetition.</li>
-				<li>Comprehensive editing of sentence-level expression throughout the document.</li>
-				<li>Substantive rewriting or developmental editing.</li>
-				<li>Comprehensive fact-checking, citation checking or verification of bibliographic information.</li>
-				<li>Extensive academic or developmental advice.</li>
-				<li>Specialist statistical, mathematical or technical checking.</li>
-			</ul>
-			<div class="service-who">
-				<h4>Who is this service for?</h4>
-				<p>
-					PhD candidates who are satisfied with the substantive content of their thesis and want an affordable
-					professional check of its technical and presentational consistency, together with an edited sample
-					and clear guidance on what to improve themselves.
-				</p>
-				<p>
-					The Essentials Edit is not a complete thesis copyedit. It identifies document-wide issues and
-					provides targeted editorial guidance rather than correcting every occurrence throughout the thesis.
-				</p>
-			</div>
-		</ServiceCard>
-
-		<ServiceCard
-			number="1.3"
-			title="Thesis Review and Consultation"
-			price="A$130"
-			tagline="Know what to fix — Get a rapid, clear assessment of your thesis and a practical plan for improving it yourself."
-		>
-			<p>
-				I will rapidly review your thesis and discuss the main issues affecting its writing, consistency and
-				presentation. You'll leave with a clear understanding of what needs attention and how to prioritise your
-				final improvements.
-			</p>
-			<ul>
-				<li>Preliminary review of your thesis</li>
-				<li>One-hour online consultation</li>
-				<li>Identification of key issues and priorities</li>
-				<li>Practical recommendations for improving the document</li>
-				<li>Complimentary guide to finishing your PhD based on experience of 90 PhD edits</li>
-			</ul>
-			<p class="service-scope">
-				Scope: advisory only. No line-by-line editing or comprehensive academic assessment.
-			</p>
-			<div class="service-who">
-				<h4>Who is this service for?</h4>
-				<p>
-					This service is ideal for PhD candidates who are a few months away from submitting their thesis and
-					want an independent, experienced perspective on what still needs attention. It is particularly
-					useful if you are uncertain about your priorities, want to identify potential problems early, or
-					have a limited editing budget. You'll receive practical guidance on the improvements that will make
-					the greatest difference, giving you time to address them yourself before final editing and
-					submission.
-				</p>
-			</div>
-		</ServiceCard>
-
-		<ServiceCard
-			number="1.4"
-			title="Reference List Check"
-			price="A$300–A$500"
-			tagline="Check your references against the selected style requirements — Identify referencing style errors and inconsistencies before submitting your thesis."
-		>
-			<p>
-				I'll review your reference list against your nominated referencing style and identify issues that
-				require attention. The price depends on the length and complexity of the list.
-			</p>
-			<ul>
-				<li>Review of reference formatting and consistency</li>
-				<li>Checks of author names, dates, titles, punctuation and italics</li>
-				<li>Identification of DOI and URL presentation issues</li>
-				<li>Full report of issues requiring attention providing you with a roadmap to completion</li>
-			</ul>
-			<p class="service-scope">Scope: verification of reference details to/against original publications.</p>
-		</ServiceCard>
+		{phd.services.map((service, index) => (
+			<ServiceCard service={service} number={`1.${index + 1}`} />
+		))}
 	</div>
 </section>

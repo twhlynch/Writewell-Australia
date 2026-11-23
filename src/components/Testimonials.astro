@@ -1,5 +1,5 @@
 ---
-import { testimonials } from "../data/testimonials";
+import { testimonials, heading, note } from "../data/testimonials";
 ---
 
 <section class="chapter-section" id="testimonials">
@@ -7,7 +7,7 @@ import { testimonials } from "../data/testimonials";
 		<span class="chapter-no" aria-hidden="true">
 			4
 		</span>
-		<h2>Client feedback</h2>
+		<h2>{heading}</h2>
 	</header>
 	<div class="reports">
 		{testimonials.map(({ author, quote }) => (
@@ -19,5 +19,5 @@ import { testimonials } from "../data/testimonials";
 			</figure>
 		))}
 	</div>
-	<p class="reports-note">Dave will gladly provide client references on request.</p>
+	<p class="reports-note">{note}</p>
 </section>

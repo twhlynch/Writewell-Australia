@@ -1,23 +1,85 @@
 ---
-interface Props {
-	number: string;
+interface PhdService {
 	title: string;
 	price: string;
 	tagline: string;
+	description?: string;
+	inclusions?: string[];
+	includedTable?: { component: string; work: string }[];
+	notIncluded?: string[];
+	scope?: string;
+	who?: string[];
 }
-const { number, title, price, tagline } = Astro.props;
+
+interface Props {
+	service: PhdService;
+	number: string;
+}
+
+const { service, number } = Astro.props;
 ---
 
 <details class="expand service">
 	<summary>
 		<span class="service-no">{number}</span>
-		<span class="item-title">{title}</span>
-		<span class="service-price">{price}</span>
-		<span class="service-tagline">{tagline}</span>
+		<span class="item-title">{service.title}</span>
+		<span class="service-price">{service.price}</span>
+		<span class="service-tagline">{service.tagline}</span>
 	</summary>
 	<div class="expand-body">
 		<div class="service-body">
-			<slot />
+			{service.description && <p>{service.description}</p>}
+			{service.includedTable && (
+				<>
+					<h4>What's included</h4>
+					<table class="data included-table">
+						<thead>
+							<tr>
+								<th scope="col">Component</th>
+								<th scope="col">Work included</th>
+							</tr>
+						</thead>
+						<tbody>
+							{service.includedTable.map(({ component, work }) => (
+								<tr>
+									<td>{component}</td>
+									<td data-label="Work included">{work}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</>
+			)}
+			{service.inclusions && (
+				<ul>
+					{service.inclusions.map((item) => (
+						<li>{item}</li>
+					))}
+				</ul>
+			)}
+			{service.notIncluded && (
+				<>
+					<h4>What's not included</h4>
+					<ul>
+						{service.notIncluded.map((item) => (
+							<li>{item}</li>
+						))}
+					</ul>
+				</>
+			)}
+			{service.scope && (
+				<p class="service-scope">
+					<strong>Scope:</strong> {service.scope}
+				</p>
+			)}
+			{service.who && (
+				<div class="service-who">
+					<h4>Who is this service for?</h4>
+					{service.who.map((paragraph) => (
+						<p>{paragraph}</p>
+					))}
+				</div>
+			)}
 		</div>
 	</div>
 </details>
