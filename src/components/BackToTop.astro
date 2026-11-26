@@ -1,0 +1,33 @@
+<button type="button" class="top-btn" id="top-btn" aria-label="Back to top">
+	<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+		<path
+			d="M2.5 10.5 8 5l5.5 5.5"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		></path>
+	</svg>
+</button>
+
+<script>
+	const topBtn = document.getElementById("top-btn");
+
+	if (topBtn) {
+		const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+		topBtn.classList.toggle("is-visible", window.scrollY > 400);
+
+		topBtn.addEventListener("click", () => {
+			window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+		});
+
+		window.addEventListener(
+			"scroll",
+			() => {
+				topBtn.classList.toggle("is-visible", window.scrollY > 400);
+			},
+			{ passive: true },
+		);
+	}
+</script>

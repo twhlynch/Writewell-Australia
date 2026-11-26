@@ -5,9 +5,9 @@ The final product can be viewed at www.writewellaustralia.com.au.
 
 ## Commands
 
-| Command        | Action                                |
-| -------------- | ------------------------------------- |
-| `pnpm install` | Install dependencies                  |
-| `pnpm dev`     | Start dev server at `localhost:4321`  |
-| `pnpm deploy`  | Deploy to Cloudflare                  |
-| `pnpm og`      | Regenerate `public/og.png` |
+| Command        | Action                               |
+| -------------- | ------------------------------------ |
+| `pnpm install` | Install dependencies                 |
+| `pnpm dev`     | Start dev server at `localhost:4321` |
+| `pnpm deploy`  | Deploy to Cloudflare                 |
+| `pnpm og`      | Regenerate `public/og.png`           |

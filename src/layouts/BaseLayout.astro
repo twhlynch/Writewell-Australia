@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { site } from "../data/site";
 import { home } from "../data/home";
+import BackToTop from "../components/BackToTop.astro";
 import { phd } from "../data/services";
 
 interface Props {
@@ -110,5 +111,6 @@ const schema = {
 				© {site.name}. Site by <a href="https://twhlynch.me">twhlynch</a>.
 			</p>
 		</footer>
+		<BackToTop />
 	</body>
 </html>

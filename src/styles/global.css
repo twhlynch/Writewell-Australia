@@ -823,10 +823,49 @@ table.data td:first-child {
 }
 
 /*
+ * MARK: back to top
+ */
+
+.top-btn {
+	position: fixed;
+	right: 1.5rem;
+	bottom: 1.5rem;
+	z-index: 60;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.6rem;
+	height: 2.6rem;
+	background-color: var(--paper-raise);
+	border: 1.5px solid var(--ink);
+	color: var(--ink);
+	cursor: pointer;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 0.2s ease,
+		visibility 0.2s ease,
+		background-color 0.2s ease,
+		color 0.2s ease;
+}
+.top-btn.is-visible {
+	opacity: 1;
+	visibility: visible;
+}
+.top-btn:hover,
+.top-btn:focus-visible {
+	background-color: var(--ink);
+	color: var(--paper);
+}
+
+/*
  * MARK: forced colors
  */
 
 @media (forced-colors: active) {
+	.top-btn {
+		border-color: CanvasText;
+	}
 	.commitment li::before,
 	.service-body ul li::before,
 	.checklist li::before,
