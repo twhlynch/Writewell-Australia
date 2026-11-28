@@ -75,6 +75,7 @@ const schema = {
 
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
 
 		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,6 +84,16 @@ const schema = {
 			href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Karla:wght@400;600;700&display=swap"
 			rel="stylesheet"
 		/>
+
+		<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-BDS57RBQ3Q"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag("js", new Date());
+			gtag("config", "G-BDS57RBQ3Q");
+		</script>
 	</head>
 	<body>
 		<a class="skip" href="#main">
