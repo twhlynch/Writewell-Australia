@@ -9,15 +9,161 @@ import { testimonials, heading, note } from "../data/testimonials";
 		</span>
 		<h2>{heading}</h2>
 	</header>
-	<div class="reports">
-		{testimonials.map(({ author, quote }) => (
-			<figure class="report">
-				<blockquote>
-					<p>{quote}</p>
-				</blockquote>
-				<figcaption>{author}</figcaption>
-			</figure>
-		))}
+	<div class="rotator" data-rotator>
+		<div class="rot-stage" data-stage>
+			<div class="rot-track">
+				{testimonials.map(({ author, quote }) => (
+					<figure class="rot-slide" data-slide>
+						<blockquote>
+							<p>“{quote}”</p>
+						</blockquote>
+						<figcaption>— {author}</figcaption>
+					</figure>
+				))}
+			</div>
+		</div>
+		<div class="rot-nav">
+			<button type="button" data-prev aria-label="Previous testimonial">
+				<span class="rot-arrow rot-arrow-prev" aria-hidden="true"></span>
+			</button>
+			<div class="rot-dots">
+				{testimonials.map((_, i) => (
+					<button type="button" data-dot aria-label={`Show testimonial ${i + 1}`}></button>
+				))}
+			</div>
+			<button type="button" data-next aria-label="Next testimonial">
+				<span class="rot-arrow rot-arrow-next" aria-hidden="true"></span>
+			</button>
+		</div>
 	</div>
 	<p class="reports-note">{note}</p>
 </section>
+
+<script>
+	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	document.querySelectorAll("[data-rotator]").forEach((rot) => {
+		const slides = [...rot.querySelectorAll<HTMLElement>("[data-slide]")];
+		const stage = rot.querySelector<HTMLElement>("[data-stage]");
+		const dots = [...rot.querySelectorAll("[data-dot]")];
+
+		const n = slides.length;
+		let i = 0;
+		let timer: number | undefined;
+		let focusing = false;
+
+		const stop = () => {
+			if (timer) window.clearTimeout(timer);
+			timer = undefined;
+		};
+
+		// restart the rotate timeout
+		const schedule = () => {
+			stop();
+			if (reduceMotion || focusing) return;
+			timer = window.setTimeout(() => {
+				go(i + 1);
+				schedule();
+			}, 5200);
+		};
+
+		const step = () => {
+			return n > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : slides[0].offsetWidth;
+		};
+
+		// endless ring around the active one
+		const layout = (animate: boolean) => {
+			if (!stage) return;
+			const st = step();
+			const centre = stage.clientWidth / 2;
+			slides.forEach((slide, idx) => {
+				let rel = (((idx - i) % n) + n) % n;
+				if (rel > n / 2) rel -= n;
+
+				const prev = slide.dataset.rel;
+				const wrapped = prev !== undefined && Math.abs(rel - Number(prev)) > n / 2;
+				slide.dataset.rel = String(rel);
+
+				const x = centre - (slide.offsetLeft + slide.offsetWidth / 2) + rel * st;
+				if (animate && !wrapped) {
+					slide.style.transform = `translateX(${x}px)`;
+				} else {
+					slide.style.transition = "none";
+					slide.style.transform = `translateX(${x}px)`;
+					void slide.offsetWidth; // flush before restoring the transition
+					slide.style.transition = "";
+				}
+
+				slide.setAttribute("aria-hidden", rel === 0 ? "false" : "true");
+				slide.classList.toggle("is-current", rel === 0);
+			});
+
+			dots.forEach((d, idx) => d.classList.toggle("is-on", idx === i));
+		};
+
+		// lock height to the tallest slide
+		const lockHeight = () => {
+			if (!stage) return;
+			const tallest = Math.max(...slides.map((s) => s.offsetHeight));
+			stage.style.height = `${tallest}px`;
+		};
+
+		// jump to slide
+		const go = (target: number) => {
+			i = ((target % n) + n) % n;
+			layout(true);
+		};
+
+		lockHeight();
+		layout(false);
+		document.fonts?.ready?.then(() => {
+			lockHeight();
+			layout(false);
+		});
+		window.addEventListener("resize", () => {
+			lockHeight();
+			layout(false);
+		});
+
+		// arrow controls
+		rot.querySelector("[data-prev]")?.addEventListener("click", () => {
+			go(i - 1);
+			schedule();
+		});
+		rot.querySelector("[data-next]")?.addEventListener("click", () => {
+			go(i + 1);
+			schedule();
+		});
+
+		// dot controls
+		dots.forEach((d, idx) =>
+			d.addEventListener("click", () => {
+				go(idx);
+				schedule();
+			}),
+		);
+
+		// click slides
+		slides.forEach((slide, idx) => {
+			slide.addEventListener("click", () => {
+				if (idx === i) return;
+				go(idx);
+				schedule();
+			});
+		});
+
+		// tab focus
+		rot.addEventListener("focusin", (e) => {
+			if ((e.target as HTMLElement)?.matches(":focus-visible")) {
+				focusing = true;
+				stop();
+			}
+		});
+		rot.addEventListener("focusout", () => {
+			focusing = false;
+			schedule();
+		});
+
+		schedule();
+	});
+</script>

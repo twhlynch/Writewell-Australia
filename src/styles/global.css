@@ -20,7 +20,7 @@
 
 	/* proof marks as SVG masks (colored via background-color) */
 	--check-mark: url("/check.svg");
-	--star-mark: url("/stars.svg");
+	--arrow-mark: url("/arrow.svg");
 }
 
 /*
@@ -663,52 +663,126 @@ table.data td:first-child {
  *
  */
 
-.reports {
-	margin-top: 1rem;
-	columns: 3 12rem;
-	column-gap: 2rem;
-	column-rule: 1px solid var(--rule);
+.rotator {
+	max-width: 52rem;
+	margin-inline: auto;
 }
-.report {
-	break-inside: avoid;
-	margin-bottom: 1.4rem;
+.rot-stage {
+	position: relative;
+	overflow: hidden;
+	min-height: 15rem;
+	-webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+	mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
 }
-.report blockquote p {
-	line-height: 1.6;
+.rot-track {
+	display: flex;
+	align-items: flex-start;
+	gap: 3.5rem;
 }
-.report blockquote p::before {
-	content: "“";
-	color: var(--pen);
-	font-weight: 700;
+.rot-slide {
+	flex: 0 0 min(34rem, 76vw);
+	margin: 0;
+	transition: transform 0.7s ease;
+	will-change: transform;
+	cursor: pointer;
 }
-.report blockquote p::after {
-	content: "”";
-	color: var(--pen);
-	font-weight: 700;
+.rot-slide.is-current {
+	cursor: default;
 }
-.report:not(:last-child)::after {
-	content: "";
-	display: block;
-	width: 2.6rem;
-	height: 0.85rem;
-	margin: 1.4rem auto 0;
-	background-color: var(--pen);
-	-webkit-mask: var(--star-mark) no-repeat center / 100% 100%;
-	mask: var(--star-mark) no-repeat center / 100% 100%;
+.rot-slide:not(.is-current):hover blockquote p,
+.rot-slide:not(.is-current):hover figcaption {
+	color: var(--ink);
 }
-.report figcaption {
-	margin-top: 0.35rem;
+.rot-slide blockquote p {
+	font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+	line-height: 1.55;
+}
+.rot-slide figcaption {
+	margin-top: 0.7rem;
 	text-align: right;
 	font-family: var(--sans);
-	font-size: 0.75rem;
+	font-size: 0.78rem;
 	font-weight: 700;
 	color: var(--ink-soft);
+}
+.rot-nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.9rem;
+	margin-top: 1.3rem;
+}
+.rot-nav > button {
+	font-family: var(--sans);
+	font-size: 0.9rem;
+	background: none;
+	border: 1.5px solid var(--ink);
+	width: 2.1rem;
+	height: 2.1rem;
+	border-radius: 50%;
+	cursor: pointer;
+	color: var(--ink);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.rot-nav > button:hover {
+	background-color: var(--pen-bright);
+}
+.rot-arrow {
+	width: 0.85rem;
+	height: 0.85rem;
+	background-color: currentColor;
+	-webkit-mask: var(--arrow-mark) no-repeat center / contain;
+	mask: var(--arrow-mark) no-repeat center / contain;
+}
+.rot-arrow-prev {
+	transform: rotate(-90deg);
+}
+.rot-arrow-next {
+	transform: rotate(90deg);
+}
+.rot-dots {
+	display: flex;
+	gap: 0.5rem;
+}
+.rot-dots button {
+	width: 0.62rem;
+	height: 0.62rem;
+	border-radius: 50%;
+	border: 1.5px solid var(--ink);
+	background: none;
+	padding: 0;
+	cursor: pointer;
+}
+.rot-dots button.is-on {
+	background-color: var(--pen);
+	border-color: var(--pen);
 }
 .reports-note {
 	font-style: italic;
 	font-size: 0.92rem;
 	color: var(--ink-soft);
-	margin-top: 1.2rem;
+	margin-top: 1.1rem;
+	text-align: center;
+}
+@media (max-width: 46rem) {
+	.rot-stage {
+		min-height: 17rem;
+	}
+	.rot-track {
+		gap: 1.1rem;
+	}
+	.rot-slide {
+		flex: 0 0 min(20rem, 50vw);
+	}
+	.rot-slide blockquote p {
+		font-size: 0.92rem;
+		line-height: 1.5;
+	}
+	.rot-slide figcaption {
+		font-size: 0.7rem;
+	}
 }
 
 /*
@@ -852,6 +926,13 @@ table.data td:first-child {
 	opacity: 1;
 	visibility: visible;
 }
+.top-btn-icon {
+	width: 1rem;
+	height: 1rem;
+	background-color: currentColor;
+	-webkit-mask: var(--arrow-mark) no-repeat center / contain;
+	mask: var(--arrow-mark) no-repeat center / contain;
+}
 .top-btn:hover,
 .top-btn:focus-visible {
 	background-color: var(--ink);
@@ -869,14 +950,11 @@ table.data td:first-child {
 	.commitment li::before,
 	.service-body ul li::before,
 	.checklist li::before,
-	.report:not(:last-child)::after,
 	.strike::after {
 		background-color: CanvasText;
 		border-color: CanvasText;
 	}
-	.expand > summary::after,
-	.report blockquote p::after,
-	.report blockquote p::before {
+	.expand > summary::after {
 		color: CanvasText;
 	}
 }
