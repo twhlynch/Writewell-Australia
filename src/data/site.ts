@@ -12,12 +12,12 @@ export const site = {
 	emailCta: "Email Dave",
 
 	nav: [
-		{ label: "PhD editing", href: "#phd-editing-services" },
-		{ label: "Academic editing", href: "#academic-editing-services" },
-		{ label: "About", href: "#about" },
-		{ label: "Testimonials", href: "#testimonials" },
+		{ label: "PhD editing", href: "/#phd-editing-services" },
+		{ label: "Academic editing", href: "/#academic-editing-services" },
+		{ label: "About", href: "/#about" },
+		{ label: "Testimonials", href: "/#testimonials" },
 	],
-	contactCta: { label: "Contact", href: "#contact" },
+	contactCta: { label: "Contact", href: "/#contact" },
 
 	keywords: "writewell australia editing website twhlynch clarity correctness meaning impact",
 } as const;
