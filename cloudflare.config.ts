@@ -12,6 +12,9 @@ export default defineConfig(({ mode }) => {
 				enabled: true,
 			},
 			workersDev: true,
+			assets: {
+				notFoundHandling: "404-page",
+			},
 		},
 	};
 });
