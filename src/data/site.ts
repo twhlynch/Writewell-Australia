@@ -1,6 +1,8 @@
 export const site = {
 	name: "Writewell Australia",
+	shortName: "Writewell",
 	tagline: "Helping you write with clarity, correctness, meaning, and impact.",
+	themeColor: "#f6f3ea",
 
 	email: "writewellaustralia@gmail.com",
 	domain: "writewellaustralia.com.au",
