@@ -17,7 +17,7 @@ const links = [
 	{ ...site.contactCta, no: String(site.nav.length + 1), accent: true },
 ];
 
-// Structured data for rich results, kept in sync with the data files.
+// Structured data for rich results.
 const schema = {
 	"@context": "https://schema.org",
 	"@type": "ProfessionalService",
@@ -26,9 +26,9 @@ const schema = {
 	email: site.email,
 	description: site.tagline,
 	image: `${site.url}/og.png`,
-	areaServed: { "@type": "Country", name: "Australia" },
-	priceRange: "A$130–A$2,700",
-	founder: { "@type": "Person", name: "Dr David Harris" },
+	areaServed: { "@type": "Country", name: site.areaServed },
+	priceRange: site.priceRange,
+	founder: { "@type": "Person", name: site.founder },
 	makesOffer: phd.services.map((service) => ({
 		"@type": "Offer",
 		itemOffered: {

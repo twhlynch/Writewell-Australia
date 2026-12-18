@@ -7,6 +7,10 @@ export const site = {
 	url: "https://writewellaustralia.com.au",
 	worker: "writewellaustralia",
 
+	areaServed: "Australia",
+	founder: "Dr David Harris",
+	priceRange: "A$130–A$2,700",
+
 	contactHeading: "Contact",
 	contactMessage: "For a free, no-obligation discussion about your editing needs, please contact Dr David Harris.",
 	emailCta: "Email Dave",
